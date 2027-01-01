@@ -1,6 +1,8 @@
 {
   "_petunjuk": "SEMUA data situs ada di file ini. Ganti nama brand, nomor WA, rekening, dan harga di sini, lalu commit — situs otomatis dibangun ulang oleh GitHub Actions. Rekening yang masih berisi angka 0 semua tidak ditampilkan di situs.",
 
+  "situsAktif": false,
+
   "brand": "KlikKilap",
   "tagline": "Cuci mobil panggilan & salon mobil di rumah",
   "baseUrl": "https://klikkilap.com",

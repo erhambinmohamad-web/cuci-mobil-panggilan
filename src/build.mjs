@@ -9,6 +9,27 @@ import { areas, extraPosts } from './seo.mjs';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'dist');
 const c = JSON.parse(fs.readFileSync(path.join(ROOT, 'site.config.json'), 'utf8'));
+
+// Situs dimatikan sementara: hanya halaman pemberitahuan yang diterbitkan.
+// Nyalakan lagi dengan "situsAktif": true di site.config.json.
+if (c.situsAktif === false) {
+  const html = `<!doctype html>
+<html lang="id"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Situs sedang tidak aktif</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;font-family:system-ui,sans-serif;background:#f4f7f8;color:#22333b;text-align:center}main{padding:24px}h1{font-size:1.5rem}</style>
+</head><body><main><h1>Situs sedang tidak aktif</h1><p>Situs ini ditutup untuk sementara.</p></main></body></html>
+`;
+  fs.rmSync(OUT, { recursive: true, force: true });
+  fs.mkdirSync(OUT, { recursive: true });
+  fs.writeFileSync(path.join(OUT, 'index.html'), html);
+  fs.writeFileSync(path.join(OUT, '404.html'), html);
+  fs.writeFileSync(path.join(OUT, '.nojekyll'), '');
+  // CNAME tetap ditulis supaya domain tidak lepas dari situs ini.
+  if (c.customDomain) fs.writeFileSync(path.join(OUT, 'CNAME'), c.customDomain + '\n');
+  console.log('Situs NONAKTIF: hanya halaman pemberitahuan yang dibangun.');
+  process.exit(0);
+}
 const H = c.harga;
 const B = bayarInfo(c);
 const cakupan = c.cakupan || 'Jabodetabek';
